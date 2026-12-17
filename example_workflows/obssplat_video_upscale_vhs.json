@@ -1,11 +1,11 @@
 {
-  "last_node_id": 5,
-  "last_link_id": 4,
+  "last_node_id": 6,
+  "last_link_id": 5,
   "nodes": [
     {
       "id": 1,
       "type": "VHS_LoadVideo",
-      "pos": [60, 120],
+      "pos": [40, 120],
       "size": [300, 320],
       "flags": {},
       "order": 0,
@@ -51,12 +51,55 @@
       }
     },
     {
-      "id": 2,
-      "type": "ObsSplatLoader",
-      "pos": [60, 490],
-      "size": [320, 220],
+      "id": 6,
+      "type": "ObsSplatStabilize",
+      "pos": [400, 120],
+      "size": [320, 250],
       "flags": {},
       "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [5],
+          "slot_index": 0
+        },
+        {
+          "name": "crop_zoom",
+          "type": "FLOAT",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ObsSplatStabilize"
+      },
+      "widgets_values": [
+        true,
+        15,
+        0.85,
+        "auto_crop_zoom",
+        1.15,
+        true,
+        "auto",
+        18.0
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ObsSplatLoader",
+      "pos": [400, 420],
+      "size": [320, 220],
+      "flags": {},
+      "order": 2,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -83,10 +126,10 @@
     {
       "id": 3,
       "type": "ObsSplatUpscale",
-      "pos": [440, 180],
+      "pos": [780, 120],
       "size": [320, 250],
       "flags": {},
-      "order": 2,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
@@ -97,7 +140,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 1
+          "link": 5
         }
       ],
       "outputs": [
@@ -130,10 +173,10 @@
     {
       "id": 4,
       "type": "VHS_VideoCombine",
-      "pos": [840, 180],
+      "pos": [1160, 120],
       "size": [320, 320],
       "flags": {},
-      "order": 3,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
@@ -174,33 +217,34 @@
     {
       "id": 5,
       "type": "Note",
-      "pos": [440, 490],
-      "size": [360, 190],
+      "pos": [780, 420],
+      "size": [360, 210],
       "flags": {},
-      "order": 4,
+      "order": 5,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "title": "ObsSplat + VHS Workflow Notes",
       "properties": {},
       "widgets_values": [
-        "Requires ComfyUI-VideoHelperSuite (VHS). For zero extra dependencies, use obssplat_video_upscale_core.json instead.\n\n- Set VHS_VideoCombine frame_rate = input_fps * time_scale (e.g. 24 fps * 2 = 48, 30 fps * 2 = 60).\n- Use tile = 0 for automatic VRAM-aware tiling (ideal alongside Wan / LTX).\n- offload_to_cpu = true frees GPU memory immediately after upscaling."
+        "Requires ComfyUI-VideoHelperSuite (VHS). For zero extra dependencies, use obssplat_video_upscale_core.json instead.\n\n- ObsSplatStabilize runs BEFORE upscale/interpolation (set enabled=false to bypass).\n- Set VHS_VideoCombine frame_rate = input_fps * time_scale (e.g. 24 fps * 2 = 48, 30 fps * 2 = 60).\n- Use tile = 0 for automatic VRAM-aware tiling (ideal alongside Wan / LTX).\n- offload_to_cpu = true frees GPU memory immediately after upscaling."
       ],
       "color": "#232",
       "bgcolor": "#353"
     }
   ],
   "links": [
-    [1, 1, 0, 3, 1, "IMAGE"],
+    [1, 1, 0, 6, 0, "IMAGE"],
     [2, 2, 0, 3, 0, "OBSSPLAT_MODEL"],
     [3, 3, 0, 4, 0, "IMAGE"],
-    [4, 1, 2, 4, 1, "AUDIO"]
+    [4, 1, 2, 4, 1, "AUDIO"],
+    [5, 6, 0, 3, 1, "IMAGE"]
   ],
   "groups": [],
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.9,
+      "scale": 0.85,
       "offset": [0, 0]
     }
   },

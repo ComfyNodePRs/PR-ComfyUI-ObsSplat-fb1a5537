@@ -5,6 +5,7 @@ if __package__:
         NODE_CLASS_MAPPINGS,
         NODE_DISPLAY_NAME_MAPPINGS,
         ObsSplatLoader,
+        ObsSplatStabilize,
         ObsSplatUpscale,
         ObsSplatUpscaleROI,
     )
@@ -13,16 +14,18 @@ else:
         NODE_CLASS_MAPPINGS,
         NODE_DISPLAY_NAME_MAPPINGS,
         ObsSplatLoader,
+        ObsSplatStabilize,
         ObsSplatUpscale,
         ObsSplatUpscaleROI,
     )
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "NODE_CLASS_MAPPINGS",
     "NODE_DISPLAY_NAME_MAPPINGS",
     "ObsSplatLoader",
+    "ObsSplatStabilize",
     "ObsSplatUpscale",
     "ObsSplatUpscaleROI",
     "__version__",

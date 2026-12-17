@@ -1,11 +1,11 @@
 {
-  "last_node_id": 5,
-  "last_link_id": 3,
+  "last_node_id": 6,
+  "last_link_id": 4,
   "nodes": [
     {
       "id": 1,
       "type": "VHS_LoadVideo",
-      "pos": [60, 120],
+      "pos": [40, 120],
       "size": [300, 320],
       "flags": {},
       "order": 0,
@@ -51,12 +51,55 @@
       }
     },
     {
-      "id": 2,
-      "type": "ObsSplatLoader",
-      "pos": [60, 490],
-      "size": [320, 220],
+      "id": 6,
+      "type": "ObsSplatStabilize",
+      "pos": [400, 120],
+      "size": [320, 250],
       "flags": {},
       "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [4],
+          "slot_index": 0
+        },
+        {
+          "name": "crop_zoom",
+          "type": "FLOAT",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ObsSplatStabilize"
+      },
+      "widgets_values": [
+        true,
+        15,
+        0.85,
+        "auto_crop_zoom",
+        1.15,
+        true,
+        "auto",
+        18.0
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ObsSplatLoader",
+      "pos": [400, 420],
+      "size": [320, 220],
+      "flags": {},
+      "order": 2,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -83,10 +126,10 @@
     {
       "id": 3,
       "type": "ObsSplatUpscaleROI",
-      "pos": [440, 140],
+      "pos": [780, 120],
       "size": [320, 310],
       "flags": {},
-      "order": 2,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
@@ -97,7 +140,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 1
+          "link": 4
         }
       ],
       "outputs": [
@@ -132,10 +175,10 @@
     {
       "id": 4,
       "type": "VHS_VideoCombine",
-      "pos": [840, 140],
+      "pos": [1160, 120],
       "size": [320, 320],
       "flags": {},
-      "order": 3,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
@@ -170,32 +213,33 @@
     {
       "id": 5,
       "type": "Note",
-      "pos": [440, 500],
-      "size": [360, 170],
+      "pos": [780, 480],
+      "size": [360, 190],
       "flags": {},
-      "order": 4,
+      "order": 5,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "title": "ROI Zoom Upscale (x8)",
       "properties": {},
       "widgets_values": [
-        "Upscales only the input pixel box (y0, x0) -> (y1, x1) at up to x8 with spatial context halo.\n\nUses a fraction of full-frame VRAM (~1-2 GiB) and renders at high speed. Coordinates are in LR input pixels (end-exclusive)."
+        "Stabilizes handheld camera shake BEFORE cropping the ROI box (y0, x0) -> (y1, x1), keeping your subject steady inside the crop at up to x8.\n\nUses a fraction of full-frame VRAM (~1-2 GiB) and renders at high speed. Coordinates are in LR input pixels (end-exclusive); set ObsSplatStabilize enabled=false to bypass."
       ],
       "color": "#232",
       "bgcolor": "#353"
     }
   ],
   "links": [
-    [1, 1, 0, 3, 1, "IMAGE"],
+    [1, 1, 0, 6, 0, "IMAGE"],
     [2, 2, 0, 3, 0, "OBSSPLAT_MODEL"],
-    [3, 3, 0, 4, 0, "IMAGE"]
+    [3, 3, 0, 4, 0, "IMAGE"],
+    [4, 6, 0, 3, 1, "IMAGE"]
   ],
   "groups": [],
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.9,
+      "scale": 0.85,
       "offset": [0, 0]
     }
   },

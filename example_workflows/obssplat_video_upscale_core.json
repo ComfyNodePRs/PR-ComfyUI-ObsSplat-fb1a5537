@@ -1,0 +1,242 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [60, 120],
+      "size": [320, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "gopro_plate.mp4"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "GetVideoComponents",
+      "pos": [440, 120],
+      "size": [240, 100],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [3],
+          "slot_index": 1
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": null,
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      }
+    },
+    {
+      "id": 3,
+      "type": "ObsSplatLoader",
+      "pos": [440, 290],
+      "size": [320, 220],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "OBSSPLAT_MODEL",
+          "links": [4],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ObsSplatLoader"
+      },
+      "widgets_values": [
+        "",
+        "cuda",
+        "",
+        1.0,
+        "auto",
+        true,
+        true
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ObsSplatUpscale",
+      "pos": [820, 120],
+      "size": [320, 250],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "OBSSPLAT_MODEL",
+          "link": 4
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [5],
+          "slot_index": 0
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ObsSplatUpscale"
+      },
+      "widgets_values": [
+        4,
+        2,
+        0.0,
+        "auto",
+        0,
+        32,
+        16
+      ]
+    },
+    {
+      "id": 5,
+      "type": "CreateVideo",
+      "pos": [1200, 120],
+      "size": [260, 110],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [6],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        60.0
+      ]
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [1520, 120],
+      "size": [320, 280],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/ObsSplat_x4t2",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Note",
+      "pos": [60, 440],
+      "size": [320, 190],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "ObsSplat Quick Tips",
+      "properties": {},
+      "widgets_values": [
+        "1. Leave weights_path empty to auto-download verified obssplat.safetensors (77.2 MiB).\n2. tile = 0 automatically adjusts tile size to your free GPU VRAM.\n3. Set CreateVideo fps = input_fps * time_scale (e.g. 30 fps * 2 = 60.0).\n4. On Windows or older Triton, backend='auto' safely disables experimental Gluon/TMA; switch backend to 'pytorch' if you want zero Triton dependency."
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "VIDEO"],
+    [2, 2, 0, 4, 1, "IMAGE"],
+    [3, 2, 1, 5, 1, "AUDIO"],
+    [4, 3, 0, 4, 0, "OBSSPLAT_MODEL"],
+    [5, 4, 0, 5, 0, "IMAGE"],
+    [6, 5, 0, 6, 0, "VIDEO"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [0, 0]
+    }
+  },
+  "version": 0.4
+}

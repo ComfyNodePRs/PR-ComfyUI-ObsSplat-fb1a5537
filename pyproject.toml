@@ -1,0 +1,26 @@
+[project]
+name = "comfyui-obssplat"
+description = "Native ComfyUI custom nodes for ObsSplat continuous space-time video super-resolution (x2/x4/x6/x8 upscaling and x1-x8 frame interpolation with VRAM-aware auto-tiling, ROI zoom, and LoRA support)."
+version = "0.1.1"
+license = { file = "LICENSE" }
+dependencies = [
+    "obs-splat>=0.1.1",
+]
+
+[project.urls]
+Repository = "https://github.com/latrixlabs/ComfyUI-ObsSplat"
+Documentation = "https://docs.latrixlabs.com/obssplat/features/web-studio-and-comfyui"
+"Bug Tracker" = "https://github.com/latrixlabs/ComfyUI-ObsSplat/issues"
+
+[tool.comfy]
+PublisherId = "latrixlabs"
+DisplayName = "ObsSplat"
+Icon = ""
+includes = ["example_workflows/"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "W", "I", "UP", "B"]

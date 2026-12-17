@@ -110,8 +110,11 @@ def test_comfyui_pack_mappings_and_roundtrip(tmp_path: Path, monkeypatch: pytest
         str(w_path), device="cpu", lora_path=str(lo_path), lora_scale=0.8, backend="pytorch"
     )
     imgs = torch.rand(3, 16, 16, 3, dtype=torch.float32)
+    imgs_orig = imgs.clone()
 
     out_imgs, count = pack.ObsSplatUpscale().run(model, imgs, scale=2, time_scale=2, scene_cut="off", tile=0)
+    # Regression guard: must never mutate ComfyUI's cached IMAGE tensor in-place.
+    assert torch.equal(imgs, imgs_orig)
     assert count == 5 and out_imgs.shape == (5, 32, 32, 3)
     assert out_imgs.dtype == torch.float32
     assert float(out_imgs.min()) >= 0.0 and float(out_imgs.max()) <= 1.0
@@ -202,7 +205,7 @@ def test_stabilize_reduces_camera_jitter_handles_cuts_and_bypass(monkeypatch: py
     assert cut_stab.shape == cut_clip.shape and 1.0 <= cut_zoom <= 1.15
 
 
-def test_example_workflows_wire_stabilize_before_upscale():
+def test_example_workflows_wire_stabilize_after_upscale():
     pack = _load_pack()
     wf_dir = ROOT / "example_workflows"
     expected = {
@@ -224,12 +227,12 @@ def test_example_workflows_wire_stabilize_before_upscale():
             if nt.startswith("ObsSplat"):
                 assert nt in pack.NODE_CLASS_MAPPINGS
 
-        # Verify ObsSplatStabilize output feeds directly into ObsSplatUpscale / ObsSplatUpscaleROI
-        stab_to_upscale = False
+        # Verify ObsSplatUpscale / ROI feeds directly into ObsSplatStabilize (HR stabilization preserves LR sub-pixel detail)
+        upscale_to_stab = False
         for _lid, src_id, _src_slot, dst_id, _dst_slot, ltype in data["links"]:
             if ltype == "IMAGE":
                 src_t = nodes_by_id[src_id]["type"]
                 dst_t = nodes_by_id[dst_id]["type"]
-                if src_t == "ObsSplatStabilize" and dst_t in ("ObsSplatUpscale", "ObsSplatUpscaleROI"):
-                    stab_to_upscale = True
-        assert stab_to_upscale, f"{name} must wire ObsSplatStabilize BEFORE ObsSplatUpscale/ROI"
+                if src_t in ("ObsSplatUpscale", "ObsSplatUpscaleROI") and dst_t == "ObsSplatStabilize":
+                    upscale_to_stab = True
+        assert upscale_to_stab, f"{name} must wire ObsSplatStabilize AFTER ObsSplatUpscale/ROI"

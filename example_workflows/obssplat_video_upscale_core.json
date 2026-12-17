@@ -23,7 +23,8 @@
         "Node name for S&R": "LoadVideo"
       },
       "widgets_values": [
-        "gopro_plate.mp4"
+        "gopro_plate.mp4",
+        "image"
       ]
     },
     {
@@ -63,58 +64,16 @@
       ],
       "properties": {
         "Node name for S&R": "GetVideoComponents"
-      }
-    },
-    {
-      "id": 8,
-      "type": "ObsSplatStabilize",
-      "pos": [700, 120],
-      "size": [320, 250],
-      "flags": {},
-      "order": 2,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 2
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [7],
-          "slot_index": 0
-        },
-        {
-          "name": "crop_zoom",
-          "type": "FLOAT",
-          "links": null,
-          "slot_index": 1
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "ObsSplatStabilize"
       },
-      "widgets_values": [
-        true,
-        15,
-        0.85,
-        "auto_crop_zoom",
-        1.15,
-        true,
-        "auto",
-        18.0
-      ]
+      "widgets_values": []
     },
     {
       "id": 3,
       "type": "ObsSplatLoader",
-      "pos": [700, 420],
+      "pos": [410, 290],
       "size": [320, 220],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -141,10 +100,10 @@
     {
       "id": 4,
       "type": "ObsSplatUpscale",
-      "pos": [1080, 120],
+      "pos": [780, 120],
       "size": [320, 250],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
@@ -155,7 +114,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 7
+          "link": 2
         }
       ],
       "outputs": [
@@ -186,9 +145,52 @@
       ]
     },
     {
+      "id": 8,
+      "type": "ObsSplatStabilize",
+      "pos": [1160, 120],
+      "size": [320, 250],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [7],
+          "slot_index": 0
+        },
+        {
+          "name": "crop_zoom",
+          "type": "FLOAT",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ObsSplatStabilize"
+      },
+      "widgets_values": [
+        true,
+        18,
+        0.9,
+        "auto_crop_zoom",
+        1.15,
+        true,
+        "auto",
+        18.0
+      ]
+    },
+    {
       "id": 5,
       "type": "CreateVideo",
-      "pos": [1460, 120],
+      "pos": [1540, 120],
       "size": [260, 110],
       "flags": {},
       "order": 5,
@@ -197,7 +199,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 5
+          "link": 7
         },
         {
           "name": "audio",
@@ -224,7 +226,7 @@
     {
       "id": 6,
       "type": "SaveVideo",
-      "pos": [1780, 120],
+      "pos": [1860, 120],
       "size": [320, 280],
       "flags": {},
       "order": 6,
@@ -250,7 +252,7 @@
       "id": 7,
       "type": "Note",
       "pos": [40, 420],
-      "size": [360, 220],
+      "size": [360, 230],
       "flags": {},
       "order": 7,
       "mode": 0,
@@ -259,7 +261,7 @@
       "title": "ObsSplat Quick Tips",
       "properties": {},
       "widgets_values": [
-        "1. ObsSplatStabilize runs BEFORE upscale/interpolation with scene-cut detection and auto border-free zoom. Flip enabled=false to bypass without rewiring.\n2. Leave weights_path empty to auto-download verified obssplat.safetensors (77.2 MiB).\n3. tile = 0 automatically adjusts tile size to your free GPU VRAM.\n4. Set CreateVideo fps = input_fps * time_scale (e.g. 30 fps * 2 = 60.0).\n5. On Windows or older Triton, switch backend to 'pytorch' if you want zero Triton dependency."
+        "1. ObsSplatStabilize runs AFTER ObsSplatUpscale on purpose: ObsSplat uses natural sub-pixel camera motion across raw LR frames to recover sharp detail — pre-warping LR frames blurs them and destroys multi-frame super-resolution. Stabilizing the HR output preserves full sharpness! (Set enabled=false to bypass.)\n2. Leave weights_path empty to auto-download obssplat.safetensors (77.2 MiB).\n3. tile = 0 automatically adjusts tile size to free GPU VRAM.\n4. Set CreateVideo fps = input_fps * time_scale (e.g. 30 * 2 = 60.0)."
       ],
       "color": "#232",
       "bgcolor": "#353"
@@ -267,12 +269,12 @@
   ],
   "links": [
     [1, 1, 0, 2, 0, "VIDEO"],
-    [2, 2, 0, 8, 0, "IMAGE"],
+    [2, 2, 0, 4, 1, "IMAGE"],
     [3, 2, 1, 5, 1, "AUDIO"],
     [4, 3, 0, 4, 0, "OBSSPLAT_MODEL"],
-    [5, 4, 0, 5, 0, "IMAGE"],
+    [5, 4, 0, 8, 0, "IMAGE"],
     [6, 5, 0, 6, 0, "VIDEO"],
-    [7, 8, 0, 4, 1, "IMAGE"]
+    [7, 8, 0, 5, 0, "IMAGE"]
   ],
   "groups": [],
   "config": {},

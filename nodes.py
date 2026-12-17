@@ -41,14 +41,15 @@ def _iter_uint8_frames(images: torch.Tensor) -> Iterator[np.ndarray]:
         raise ValueError(f"expected ComfyUI IMAGE tensor [T, H, W, 3], got {tuple(images.shape)}")
     t = int(images.shape[0])
     for i in range(t):
+        # Never mutate the caller's ComfyUI IMAGE tensor in-place (ComfyUI caches node outputs).
         frame = (
             images[i, ..., :3]
             .detach()
             .to(device="cpu", dtype=torch.float32)
-            .clamp_(0.0, 1.0)
-            .mul_(255.0)
-            .add_(0.5)
-            .floor_()
+            .clamp(0.0, 1.0)
+            .mul(255.0)
+            .add(0.5)
+            .floor()
             .to(torch.uint8)
         )
         yield np.ascontiguousarray(frame.numpy())

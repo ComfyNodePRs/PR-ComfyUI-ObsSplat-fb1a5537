@@ -51,55 +51,12 @@
       }
     },
     {
-      "id": 6,
-      "type": "ObsSplatStabilize",
-      "pos": [400, 120],
-      "size": [320, 250],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 1
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": [4],
-          "slot_index": 0
-        },
-        {
-          "name": "crop_zoom",
-          "type": "FLOAT",
-          "links": null,
-          "slot_index": 1
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "ObsSplatStabilize"
-      },
-      "widgets_values": [
-        true,
-        15,
-        0.85,
-        "auto_crop_zoom",
-        1.15,
-        true,
-        "auto",
-        18.0
-      ]
-    },
-    {
       "id": 2,
       "type": "ObsSplatLoader",
-      "pos": [400, 420],
+      "pos": [40, 490],
       "size": [320, 220],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -126,10 +83,10 @@
     {
       "id": 3,
       "type": "ObsSplatUpscaleROI",
-      "pos": [780, 120],
+      "pos": [400, 120],
       "size": [320, 310],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
@@ -140,7 +97,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 4
+          "link": 1
         }
       ],
       "outputs": [
@@ -173,6 +130,49 @@
       ]
     },
     {
+      "id": 6,
+      "type": "ObsSplatStabilize",
+      "pos": [780, 120],
+      "size": [320, 250],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [4],
+          "slot_index": 0
+        },
+        {
+          "name": "crop_zoom",
+          "type": "FLOAT",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ObsSplatStabilize"
+      },
+      "widgets_values": [
+        true,
+        18,
+        0.9,
+        "auto_crop_zoom",
+        1.15,
+        true,
+        "auto",
+        18.0
+      ]
+    },
+    {
       "id": 4,
       "type": "VHS_VideoCombine",
       "pos": [1160, 120],
@@ -184,7 +184,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 3
+          "link": 4
         }
       ],
       "outputs": [
@@ -213,8 +213,8 @@
     {
       "id": 5,
       "type": "Note",
-      "pos": [780, 480],
-      "size": [360, 190],
+      "pos": [400, 480],
+      "size": [380, 190],
       "flags": {},
       "order": 5,
       "mode": 0,
@@ -223,17 +223,17 @@
       "title": "ROI Zoom Upscale (x8)",
       "properties": {},
       "widgets_values": [
-        "Stabilizes handheld camera shake BEFORE cropping the ROI box (y0, x0) -> (y1, x1), keeping your subject steady inside the crop at up to x8.\n\nUses a fraction of full-frame VRAM (~1-2 GiB) and renders at high speed. Coordinates are in LR input pixels (end-exclusive); set ObsSplatStabilize enabled=false to bypass."
+        "Upscales the LR box (y0, x0) -> (y1, x1) at up to x8 from raw un-warped frames, then stabilizes the high-res output with ObsSplatStabilize so fine details stay razor sharp.\n\nUses ~1-2 GiB VRAM. Coordinates are in LR input pixels (end-exclusive); set enabled=false to bypass stabilization."
       ],
       "color": "#232",
       "bgcolor": "#353"
     }
   ],
   "links": [
-    [1, 1, 0, 6, 0, "IMAGE"],
+    [1, 1, 0, 3, 1, "IMAGE"],
     [2, 2, 0, 3, 0, "OBSSPLAT_MODEL"],
-    [3, 3, 0, 4, 0, "IMAGE"],
-    [4, 6, 0, 3, 1, "IMAGE"]
+    [3, 3, 0, 6, 0, "IMAGE"],
+    [4, 6, 0, 4, 0, "IMAGE"]
   ],
   "groups": [],
   "config": {},

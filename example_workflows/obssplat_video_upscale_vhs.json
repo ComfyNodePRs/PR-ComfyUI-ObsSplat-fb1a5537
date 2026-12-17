@@ -160,7 +160,7 @@
         "Node name for S&R": "ObsSplatStabilize"
       },
       "widgets_values": [
-        true,
+        false,
         18,
         0.9,
         "auto_crop_zoom",
@@ -227,7 +227,7 @@
       "title": "ObsSplat + VHS Workflow Notes",
       "properties": {},
       "widgets_values": [
-        "Requires ComfyUI-VideoHelperSuite (VHS). For zero extra dependencies, use obssplat_video_upscale_core.json instead.\n\n- ObsSplatStabilize runs AFTER ObsSplatUpscale so ObsSplat receives un-warped raw LR frames and keeps full multi-frame sub-pixel sharpness (set enabled=false to bypass).\n- Set VHS_VideoCombine frame_rate = input_fps * time_scale (e.g. 30 * 2 = 60).\n- Use tile = 0 for automatic VRAM-aware tiling (ideal alongside Wan / LTX)."
+        "Requires ComfyUI-VideoHelperSuite (VHS). For zero extra dependencies, use obssplat_video_upscale_core.json instead.\n\n- ObsSplatStabilize is OFF by default (enabled=false). Turn 'enabled' ON only for shaky handheld clips; leave it OFF for videos with static text/subtitles.\n- Set VHS_VideoCombine frame_rate = input_fps * time_scale (e.g. 30 * 2 = 60).\n- Use tile = 0 for automatic VRAM-aware tiling (ideal alongside Wan / LTX)."
       ],
       "color": "#232",
       "bgcolor": "#353"

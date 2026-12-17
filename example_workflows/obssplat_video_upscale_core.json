@@ -177,7 +177,7 @@
         "Node name for S&R": "ObsSplatStabilize"
       },
       "widgets_values": [
-        true,
+        false,
         18,
         0.9,
         "auto_crop_zoom",
@@ -261,7 +261,7 @@
       "title": "ObsSplat Quick Tips",
       "properties": {},
       "widgets_values": [
-        "1. ObsSplatStabilize runs AFTER ObsSplatUpscale on purpose: ObsSplat uses natural sub-pixel camera motion across raw LR frames to recover sharp detail — pre-warping LR frames blurs them and destroys multi-frame super-resolution. Stabilizing the HR output preserves full sharpness! (Set enabled=false to bypass.)\n2. Leave weights_path empty to auto-download obssplat.safetensors (77.2 MiB).\n3. tile = 0 automatically adjusts tile size to free GPU VRAM.\n4. Set CreateVideo fps = input_fps * time_scale (e.g. 30 * 2 = 60.0)."
+        "1. ObsSplatStabilize is OFF by default (enabled=false). Turn 'enabled' ON only for shaky handheld footage — leave it OFF for videos with stationary text/subtitles or intentional camera motion. (Note: 'stabilize_rotation' only toggles roll.)\n2. Leave weights_path empty to auto-download obssplat.safetensors (77.2 MiB).\n3. tile = 0 automatically adjusts tile size to free GPU VRAM.\n4. Set CreateVideo fps = input_fps * time_scale (e.g. 30 * 2 = 60.0)."
       ],
       "color": "#232",
       "bgcolor": "#353"

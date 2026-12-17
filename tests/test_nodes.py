@@ -236,3 +236,7 @@ def test_example_workflows_wire_stabilize_after_upscale():
                 if src_t in ("ObsSplatUpscale", "ObsSplatUpscaleROI") and dst_t == "ObsSplatStabilize":
                     upscale_to_stab = True
         assert upscale_to_stab, f"{name} must wire ObsSplatStabilize AFTER ObsSplatUpscale/ROI"
+        stab_nodes = [n for n in data["nodes"] if n["type"] == "ObsSplatStabilize"]
+        assert stab_nodes and stab_nodes[0]["widgets_values"][0] is False, (
+            f"{name} should default ObsSplatStabilize enabled=False so non-shaky / overlay clips are untouched"
+        )

@@ -162,7 +162,7 @@
         "Node name for S&R": "ObsSplatStabilize"
       },
       "widgets_values": [
-        true,
+        false,
         18,
         0.9,
         "auto_crop_zoom",
@@ -223,7 +223,7 @@
       "title": "ROI Zoom Upscale (x8)",
       "properties": {},
       "widgets_values": [
-        "Upscales the LR box (y0, x0) -> (y1, x1) at up to x8 from raw un-warped frames, then stabilizes the high-res output with ObsSplatStabilize so fine details stay razor sharp.\n\nUses ~1-2 GiB VRAM. Coordinates are in LR input pixels (end-exclusive); set enabled=false to bypass stabilization."
+        "Upscales the LR box (y0, x0) -> (y1, x1) at up to x8 from raw un-warped frames, followed by an optional ObsSplatStabilize node (OFF by default; flip enabled=true for shaky handheld clips).\n\nUses ~1-2 GiB VRAM. Coordinates are in LR input pixels (end-exclusive)."
       ],
       "color": "#232",
       "bgcolor": "#353"

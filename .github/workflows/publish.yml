@@ -1,42 +1,28 @@
-name: Publish to Comfy Registry
-
+name: Publish to Comfy registry
 on:
+  workflow_dispatch:
   push:
-    branches: ["main"]
+    branches:
+      - main
+      - master
     paths:
       - "pyproject.toml"
-  workflow_dispatch:
 
 permissions:
-  contents: read
+  issues: write
 
 jobs:
   publish-node:
-    name: Publish Custom Node to Registry
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    name: Publish Custom Node to registry
+    runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'latrixlabs' }}
     steps:
-      - name: Check Comfy Registry token availability
-        id: check
-        env:
-          HAS_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN != '' }}
-        run: |
-          if [ "$HAS_TOKEN" = "true" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping Comfy Registry publish: set the REGISTRY_ACCESS_TOKEN repository secret to enable."
-          fi
-
-      - name: Check out repository
-        if: steps.check.outputs.ready == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out code
+        uses: actions/checkout@v4
         with:
-          persist-credentials: false
-
+          submodules: true
       - name: Publish Custom Node
-        if: steps.check.outputs.ready == 'true'
-        uses: Comfy-Org/publish-node-action@7578cdb0c1410f2515e6f9b1443c6859cab94f05 # v1.0.1
+        uses: Comfy-Org/publish-node-action@v1
         with:
+          ## Add your own personal access token to your Github Repository secrets and reference it here.
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
-          skip_checkout: "true"
